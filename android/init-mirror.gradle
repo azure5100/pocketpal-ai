@@ -1,0 +1,24 @@
+// Mirror-first repositories for slow networks (aliyun proxies of google/central/plugin portal).
+def mirrors = [
+  'https://maven.aliyun.com/repository/gradle-plugin',
+  'https://maven.aliyun.com/repository/google',
+  'https://maven.aliyun.com/repository/public',
+]
+
+gradle.beforeSettings { settings ->
+  settings.pluginManagement.repositories {
+    mavenLocal()
+    mirrors.each { u -> maven { url = uri(u) } }
+  }
+}
+
+gradle.beforeProject { project ->
+  project.buildscript.repositories {
+    mavenLocal()
+    mirrors.each { u -> maven { url = uri(u) } }
+  }
+  project.repositories {
+    mavenLocal()
+    mirrors.each { u -> maven { url = uri(u) } }
+  }
+}

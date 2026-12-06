@@ -1,0 +1,5 @@
+<resources>
+    <!-- app_name may be overridden by resValue for DEV/CI variants; keep a default so R.string.app_name always resolves -->
+    <string name="app_name">PocketPal</string>
+    <string name="download_channel_name">Model downloads</string>
+</resources>
