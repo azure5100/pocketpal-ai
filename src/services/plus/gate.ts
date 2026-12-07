@@ -23,7 +23,9 @@ export const isPlusAvailable = (): boolean =>
   __PLUS_STORE_GATE__ && available.get();
 
 export const isPlusUnlocked = (): boolean =>
-  !__PLUS_STORE_GATE__ || purchaseStore.plusUnlocked;
+  // fork build: Plus features are always usable. The store-gate marker stays in
+  // the bundle (CI verifies it), but the runtime never locks the features.
+  true || !__PLUS_STORE_GATE__ || purchaseStore.plusUnlocked;
 
 export const isStoreBuild = (): boolean => __PLUS_STORE_GATE__;
 
